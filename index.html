@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion Integral Logística y administrativo 360 | Control</title>
+
+    <link rel="stylesheet" href="Estilo/estilo.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         LOGIN
+    ====================================================== -->
+
+    <section id="login">
+
+        <div class="login-tarjeta">
+
+            <img
+                src="./img/Logotipo geométrico Gigla 360.png"
+                alt="Logo Gestion Integral Logística y administrativo"
+                class="login-logo"
+            >
+
+            <h1>
+                Gestion Integral Logística y administrativo 360
+            </h1>
+
+            <h2>
+                Inicio de sesión
+            </h2>
+
+            <p class="login-descripcion">
+                Ingrese su usuario y la contraseña local de su cuenta
+            </p>
+
+            <div id="loginFormControls">
+
+                <div class="campo-login">
+
+                    <label for="usuario">
+                        👤 Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        placeholder="Ingrese Ulate2026"
+                        autocomplete="username"
+                    >
+
+                </div>
+
+
+                <div class="campo-login">
+
+                    <label for="clave">
+                         Contraseña
+                    </label>
+
+                    <div class="contenedor-clave">
+
+                        <input
+                            type="password"
+                            id="clave"
+                            placeholder="Ingrese su contraseña"
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            id="mostrarClave"
+                            class="btn-mostrar-clave"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="btnLogin"
+                    class="btn-login"
+                >
+                     Ingresar
+                </button>
+
+                <button
+                    type="button"
+                    id="btnRecuperarClave"
+                    class="btn-recuperar-clave"
+                >
+                    ¿Olvidaste tu contraseña?
+                </button>
+
+            </div>
+
+            <div id="formularioNuevaClave" hidden>
+
+                <div class="campo-login">
+                    <label for="nuevaClave">Nueva contraseña</label>
+                    <input
+                        type="password"
+                        id="nuevaClave"
+                        autocomplete="new-password"
+                        minlength="6"
+                    >
+                </div>
+
+                <div class="campo-login">
+                    <label for="confirmarNuevaClave">Confirmar contraseña</label>
+                    <input
+                        type="password"
+                        id="confirmarNuevaClave"
+                        autocomplete="new-password"
+                        minlength="6"
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    id="btnGuardarNuevaClave"
+                    class="btn-login"
+                >
+                    Guardar nueva contraseña
+                </button>
+
+            </div>
+
+            <p
+                id="mensajeLogin"
+                class="mensaje-login"
+            ></p>
+
+
+            <div class="datos-demo">
+
+                <strong>
+                    Acceso mediante base de datos local
+                </strong>
+
+                <span>
+                    Todos los Derechos Reservados, se Prohibe copias o alteraciones
+                </span>
+
+                <span>
+                    Por Gestion Integral Logística y administrativo 360 2026
+                    (version 2.22.1.0.2)
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="camion-login" aria-hidden="true"></div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SISTEMA PRINCIPAL
+    ====================================================== -->
+
+    <div id="sistema" class="sistema-oculto">
+
+
+        <!-- =====================================================
+             ENCABEZADO
+        ====================================================== -->
+
+        <header class="encabezado">
+
+            <img
+                src="./img/Logotipo geométrico Gigla 360.png"
+                alt="Logo Gestion Integral Logística y administrativo 360"
+                class="img"
+            >
+
+            <div class="titulo">
+
+                <h1>
+                    Gestion Integral Logística y administrativo 360
+                </h1>
+
+                <h2>
+                    Control de Guías de Transporte
+                </h2>
+
+                <p>
+                    🇨🇷 Sistema de control de transportes de Costa Rica
+                </p>
+
+            </div>
+
+            <button
+                id="cerrarSesion"
+                class="btn-cerrar-sesion"
+                type="button"
+            >
+                 Cerrar sesión
+            </button>
+
+        </header>
+
+        <nav class="menu-principal" aria-label="Menú principal">
+            <button
+                id="btnMostrarInicio"
+                class="menu-opcion activa"
+                type="button"
+                aria-current="page"
+            >
+                🧩 Módulos
+            </button>
+            <button
+                id="btnMostrarTransportes"
+                class="menu-opcion"
+                type="button"
+            >
+                🚚 Transportes
+            </button>
+            <button
+                id="btnMostrarInformes"
+                class="menu-opcion"
+                type="button"
+            >
+                📊 Informes
+            </button>
+        </nav>
+
+        <section id="vistaModulos" class="vista-app">
+            <main class="contenedor contenedor-modulos">
+                <header class="encabezado-modulos">
+                    <div>
+                        <span class="sobrelinea-modulos">CENTRO DE OPERACIONES</span>
+                        <h2>Módulos del sistema</h2>
+                        <p>Seleccione el área que desea administrar.</p>
+                    </div>
+                </header>
+
+                <section class="grid-modulos" aria-label="Módulos disponibles">
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="transportes">
+                        <span class="modulo-icono">🚚</span>
+                        <span class="modulo-contenido">
+                            <strong>Transportes</strong>
+                            <small>Guías, viajes y control de transporte</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="informes">
+                        <span class="modulo-icono">📊</span>
+                        <span class="modulo-contenido">
+                            <strong>Informes</strong>
+                            <small>Indicadores y análisis de las guías</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="facturacion">
+                        <span class="modulo-icono">🧾</span>
+                        <span class="modulo-contenido">
+                            <strong>Facturación</strong>
+                            <small>Facturas y clientes</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="compras">
+                        <span class="modulo-icono">🛒</span>
+                        <span class="modulo-contenido">
+                            <strong>Compras</strong>
+                            <small>Órdenes y proveedores</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="inventario">
+                        <span class="modulo-icono">📦</span>
+                        <span class="modulo-contenido">
+                            <strong>Inventario</strong>
+                            <small>Existencias y movimientos</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="gastos">
+                        <span class="modulo-icono">💳</span>
+                        <span class="modulo-contenido">
+                            <strong>Gastos</strong>
+                            <small>Registro y control de gastos</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="activos">
+                        <span class="modulo-icono">🏢</span>
+                        <span class="modulo-contenido">
+                            <strong>Activos</strong>
+                            <small>Vehículos y bienes empresariales</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="contabilidad">
+                        <span class="modulo-icono">📊</span>
+                        <span class="modulo-contenido">
+                            <strong>Contabilidad</strong>
+                            <small>Informes y estados financieros</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="costos">
+                        <span class="modulo-icono">🧮</span>
+                        <span class="modulo-contenido">
+                            <strong>Costos</strong>
+                            <small>Cálculo del costo operativo por viaje</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+                </section>
+            </main>
+        </section>
+
+        <section id="vistaInicio" class="vista-app" hidden>
+
+        <!-- =====================================================
+             CONTENIDO PRINCIPAL
+        ====================================================== -->
+
+        <main class="contenedor">
+
+
+            <!-- =================================================
+                 FORMULARIO
+            ================================================== -->
+
+            <section class="tarjeta">
+
+                <h2>
+                    📋 Registro de Guías
+                </h2>
+
+
+                <div class="formulario">
+
+
+                    <!-- ID ÚNICO -->
+                    <div class="campo">
+                        <label for="idGuia">
+                            🔢 ID
+                        </label>
+                        <input
+                            type="text"
+                            id="idGuia"
+                            placeholder="Se asigna automáticamente al guardar"
+                            autocomplete="off"
+                            readonly
+                        >
+                    </div>
+
+
+                    <!-- NÚMERO DE FACTURA -->
+
+                    <div class="campo">
+
+                        <label for="factura">
+                            Número de Factura
+                        </label>
+
+                        <input
+                            type="text"
+                            id="factura"
+                            placeholder="Ejemplo: F-001"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- PESO -->
+
+                    <div class="campo">
+
+                        <label for="peso">
+                            📦 Peso
+                        </label>
+
+                        <input
+                            type="number"
+                            id="peso"
+                            placeholder="Ejemplo: 100"
+                            min="0"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <!-- FECHA -->
+
+                    <div class="campo">
+
+                        <label for="fecha">
+                            Fecha
+                        </label>
+
+                        <input
+                            type="date"
+                            id="fecha"
+                        >
+
+                    </div>
+
+
+                    <!-- FECHA DE PAGO -->
+                    <div class="campo">
+                        <label for="fechaPago">
+                            📅 Fecha de pago
+                        </label>
+                        <input type="date" id="fechaPago">
+                    </div>
+
+
+                    <!-- PLACA -->
+
+                    <div class="campo">
+
+                        <label for="placa">
+                            Número de Placa
+                        </label>
+
+                        <input
+                            type="text"
+                            id="placa"
+                            placeholder="Ejemplo: FRT-001"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <!-- LUGAR -->
+
+                    <div class="campo">
+
+                        <label for="lugar">
+                            Lugar / Destino
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lugar"
+                            placeholder="Ejemplo: San José - Alajuela"
+                        >
+
+                    </div>
+
+
+                    <!-- MONTO -->
+
+                    <div class="campo">
+
+                        <label for="monto">
+                            Monto de factura
+                        </label>
+
+                        <input
+                            type="number"
+                            id="monto"
+                            placeholder="Ejemplo: 25000"
+                            min="0"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <!-- MONTO DEDUCIBLE -->
+
+                    <div class="campo">
+
+                        <label for="montoDeducible">
+                            💰 Monto deducible
+                        </label>
+
+                        <input
+                            type="number"
+                            id="montoDeducible"
+                            placeholder="Ejemplo: 5000"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+
+                    </div>
+
+
+                    <!-- TOTAL A PAGAR -->
+
+                    <div class="campo">
+
+                        <label for="totalPagar">
+                            💵 Total a pagar
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalPagar"
+                            placeholder="Se calcula automáticamente"
+                            readonly
+                        >
+
+                    </div>
+
+
+
+                    <!-- TIPO DE TRANSPORTE -->
+                    <div class="campo">
+                        <label for="tipoTransporte">
+                            🚚 Tipo de transporte
+                        </label>
+                        <select id="tipoTransporte">
+                            <option value="">Seleccione un tipo</option>
+                            <option value="tandi">tandi</option>
+                            <option value="5 toneladas">5 toneladas</option>
+                            <option value="pequeño">pequeño</option>
+                            <option value="seco">seco</option>
+                            <option value="2 toneladas">2 toneladas</option>
+                        </select>
+                    </div>
+
+
+                    <!-- ESTADO -->
+
+                    <div class="campo">
+
+                        <label for="estado">
+                            Estado
+                        </label>
+
+                        <select id="estado">
+
+                            <option value="">
+                                Seleccione un estado
+                            </option>
+
+                            <option value="Aprobadas">
+                                Aprobadas
+                            </option>
+
+                           
+                            <option value="Cancelado">
+                                Cancelado
+                            </option>
+
+                            <option value="Recepcionada">
+                                Recepcionada
+                            </option>
+
+                            <option value="Rechazada">
+                                Rechazada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOTONES
+                ================================================== -->
+
+                <div class="botones">
+
+                    <button
+                        id="agregar"
+                        class="btn btn-agregar"
+                        type="button"
+                    >
+                        ➕ Agregar
+                    </button>
+
+                    <button
+                        id="modificar"
+                        class="btn btn-modificar"
+                        type="button"
+                    >
+                        ✏️ Modificar
+                    </button>
+
+                    <button
+                        id="eliminar"
+                        class="btn btn-eliminar"
+                        type="button"
+                    >
+                        🗑️ Eliminar
+                    </button>
+
+                    <button
+                        id="obtener"
+                        class="btn btn-obtener"
+                        type="button"
+                    >
+                        🔍 Obtener
+                    </button>
+
+                    <button
+                        id="limpiar"
+                        class="btn"
+                        type="button"
+                    >
+                        🔄 Limpiar
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 TABLA
+            ================================================== -->
+
+            <section class="tarjeta">
+
+                <div class="titulo-tabla">
+
+                    <h2>
+                        🚚 Guías Registradas
+                    </h2>
+
+                    <span id="contador">
+                        0 guías
+                    </span>
+
+                </div>
+
+
+                <!-- =================================================
+                     BÚSQUEDA POR Factura
+                ================================================== -->
+
+                <div class="campo busqueda">
+
+                    <label for="buscarFactura">
+                        🔎 Buscar por número de factura
+                    </label>
+
+                    <input
+                        type="text"
+                        id="buscarFactura"
+                        placeholder="Escriba F-001, F-002, etc."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     FILTROS
+                ================================================== -->
+
+                <div class="filtros">
+
+
+                    <!-- FILTRO RUTA -->
+
+                    <div class="campo">
+
+                        <label for="filtrarPeso">
+                            📦 Filtrar por peso
+                        </label>
+
+                        <select id="filtrarPeso">
+
+                            <option value="todos">
+                                Todos los pesos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FILTRO PLACA -->
+
+                    <div class="campo">
+
+                        <label for="filtrarPlaca">
+                            🚛 Filtrar por placa
+                        </label>
+
+                        <select id="filtrarPlaca">
+
+                            <option value="todos">
+                                Todas las placas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FILTRO ESTADO -->
+
+                    <div class="campo">
+
+                        <label for="filtrarEstado">
+                            📦 Filtrar por estado
+                        </label>
+
+                        <select id="filtrarEstado">
+
+                            <option value="todos">
+                                Todos los estados
+                            </option>
+
+                            <option value="Aprobadas">
+                                Aprobadas
+                            </option>
+
+
+                            <option value="Cancelado">
+                                Cancelado
+                            </option>
+
+                            <option value="Recepcionada">
+                                Recepcionada
+                            </option>
+
+                            <option value="Rechazada">
+                                Rechazada
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ORDENAR -->
+
+                    <div class="campo">
+
+                        <label for="ordenar">
+                            🔢 Ordenar por
+                        </label>
+
+                        <select id="ordenar">
+
+                            <option value="idAsc">
+                                ID: menor a mayor
+                            </option>
+
+                            <option value="idDesc">
+                                ID: mayor a menor
+                            </option>
+
+                            <option value="facturaAsc">
+                                Factura: menor a mayor
+                            </option>
+
+                            <option value="facturaDesc">
+                                Factura: mayor a menor
+                            </option>
+
+                            <option value="pesoAsc">
+                                Peso: menor a mayor
+                            </option>
+
+                            <option value="pesoDesc">
+                                Peso: mayor a menor
+                            </option>
+
+                            <option value="fechaAsc">
+                                Fecha: más antigua
+                            </option>
+
+                            <option value="fechaDesc">
+                                Fecha: más reciente
+                            </option>
+
+                            <option value="fechaPagoAsc">
+                                Fecha de pago: más antigua
+                            </option>
+
+                            <option value="fechaPagoDesc">
+                                Fecha de pago: más reciente
+                            </option>
+
+                            <option value="placaAsc">
+                                Placa: A-Z
+                            </option>
+
+                            <option value="placaDesc">
+                                Placa: Z-A
+                            </option>
+
+                            <option value="montoAsc">
+                                Monto: menor a mayor
+                            </option>
+
+                            <option value="montoDesc">
+                                Monto: mayor a menor
+                            </option>
+
+                            <option value="deducibleAsc">
+                                Deducible: menor a mayor
+                            </option>
+
+                            <option value="deducibleDesc">
+                                Deducible: mayor a menor
+                            </option>
+
+                            <option value="totalAsc">
+                                Total: menor a mayor
+                            </option>
+
+                            <option value="totalDesc">
+                                Total: mayor a menor
+                            </option>
+
+                            
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- QUITAR FILTROS -->
+
+                    <button
+                        id="quitarFiltros"
+                        class="btn"
+                        type="button"
+                    >
+                        🔄 Mostrar todos
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     TABLA
+                ================================================== -->
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    N.º Factura
+                                </th>
+
+                                <th>
+                                    Peso
+                                </th>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Fecha de pago
+                                </th>
+
+                                <th>
+                                    Placa
+                                </th>
+
+                                <th>
+                                    Lugar / Destino
+                                </th>
+
+                                <th>
+                                    Monto
+                                </th>
+
+                                <th>
+                                    Monto deducible
+                                </th>
+
+                                <th>
+                                    Total a pagar
+                                </th>
+
+                                
+                                <th>
+                                    Tipo de transporte
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th>
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaGuias">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- =================================================
+                     MENSAJE
+                ================================================== -->
+
+                <p
+                    id="salida"
+                    class="mensaje"
+                >
+                    Sistema listo para registrar facturas.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================================
+             PIE DE PÁGINA
+        ====================================================== -->
+
+        <footer>
+
+            <p>
+                © 2026 Transportes Ulate Cespedes
+                Sistema de control de guías de transporte
+                (version 2.2.1.0.0.1)
+            </p>
+
+            <p>
+                Costa Rica 🇨🇷
+            </p>
+
+        </footer>
+
+        </section>
+
+        <section id="vistaInformes" class="vista-app" hidden>
+            <main class="contenedor contenedor-informes">
+                <header class="encabezado-informe">
+                    <div>
+                        <span class="sobrelinea-informe">PANEL DE ANÁLISIS</span>
+                        <h2>Informes de guías</h2>
+                        <p>Consulta el rendimiento operativo y financiero de tus guías.</p>
+                    </div>
+                    <div class="acciones-informe">
+                        <span class="etiqueta-local">Datos locales</span>
+                        <button
+                            id="btnExportarPdf"
+                            class="btn btn-exportar"
+                            type="button"
+                        >
+                            Exportar informe PDF
+                        </button>
+                    </div>
+                </header>
+
+                <section class="panel-filtros-informe">
+                    <div class="titulo-filtros-informe">
+                        <div>
+                            <h3>Filtrar resultados</h3>
+                            <p>Los indicadores, gráficos y detalle se actualizan con estos criterios.</p>
+                        </div>
+                        <button
+                            id="btnLimpiarFiltrosInforme"
+                            class="btn btn-limpiar-informe"
+                            type="button"
+                        >
+                            Limpiar filtros
+                        </button>
+                    </div>
+
+                    <div class="filtros-informe" aria-label="Filtros del informe">
+                        <div class="campo">
+                            <label for="informeFactura">Factura</label>
+                            <input id="informeFactura" type="search" placeholder="Número exacto de factura">
+                        </div>
+                        <div class="campo">
+                            <label for="informeFechaDesde">Fecha desde</label>
+                            <input id="informeFechaDesde" type="date">
+                        </div>
+                        <div class="campo">
+                            <label for="informeFechaHasta">Fecha hasta</label>
+                            <input id="informeFechaHasta" type="date">
+                        </div>
+                        <div class="campo">
+                            <label for="informePeso">Peso</label>
+                            <select id="informePeso">
+                                <option value="todos">Todos los pesos</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="informePlaca">Placa</label>
+                            <select id="informePlaca">
+                                <option value="todas">Todas las placas</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="informeEstado">Estado</label>
+                            <select id="informeEstado">
+                                <option value="todos">Todos los estados</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="informeTransporte">Tipo de transporte</label>
+                            <select id="informeTransporte">
+                                <option value="todos">Todos los tipos</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="informeAgrupar">Agrupar gráficos por</label>
+                            <select id="informeAgrupar">
+                                <option value="estado">Estado</option>
+                                <option value="placa">Placa</option>
+                                <option value="tipoTransporte">Tipo de transporte</option>
+                                <option value="mes">Mes de guía</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="contenidoInformeImprimible" class="contenido-informe">
+                    <header class="encabezado-resultados-informe">
+                        <div>
+                            <span class="sobrelinea-informe">RESULTADOS</span>
+                            <h2 class="titulo-reporte-impresion">Resumen del informe</h2>
+                        </div>
+                        <p id="criteriosInforme" class="criterios-informe"></p>
+                    </header>
+
+                    <div class="resumen-informe">
+                        <article class="indicador-informe indicador-guias">
+                            <span>Guías encontradas</span>
+                            <strong id="informeTotalGuias">0</strong>
+                            <small>Según los filtros aplicados</small>
+                        </article>
+                        <article class="indicador-informe indicador-monto">
+                            <span>Monto total</span>
+                            <strong id="informeMontoTotal">₡0</strong>
+                            <small>Valor facturado</small>
+                        </article>
+                        <article class="indicador-informe indicador-deducible">
+                            <span>Monto deducible</span>
+                            <strong id="informeDeducible">₡0</strong>
+                            <small>Deducciones registradas</small>
+                        </article>
+                        <article class="indicador-informe indicador-pagar">
+                            <span>Total a pagar</span>
+                            <strong id="informeTotalPagar">₡0</strong>
+                            <small>Monto neto</small>
+                        </article>
+                    </div>
+
+                    <div class="graficos-informe">
+                        <article class="tarjeta-grafico">
+                            <div class="titulo-grafico">
+                                <div>
+                                    <h3>Cantidad de guías</h3>
+                                    <p>Distribución según la agrupación seleccionada</p>
+                                </div>
+                                <span class="icono-grafico" aria-hidden="true">01</span>
+                            </div>
+                            <div id="graficoCantidadGuias" class="grafico-informe"></div>
+                        </article>
+                        <article class="tarjeta-grafico">
+                            <div class="titulo-grafico">
+                                <div>
+                                    <h3>Total a pagar</h3>
+                                    <p>Importes netos por agrupación</p>
+                                </div>
+                                <span class="icono-grafico" aria-hidden="true">02</span>
+                            </div>
+                            <div id="graficoMontoGuias" class="grafico-informe"></div>
+                        </article>
+                    </div>
+
+                    <section class="panel-detalle-informe">
+                        <div class="titulo-detalle-informe">
+                            <div>
+                                <span class="sobrelinea-informe">REGISTROS</span>
+                                <h3>Detalle de guías</h3>
+                            </div>
+                            <span class="etiqueta-detalle">Filtrado</span>
+                        </div>
+                        <div class="tabla-contenedor">
+                            <table class="tabla-informe">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Factura</th>
+                                        <th>Fecha</th>
+                                        <th>Placa</th>
+                                        <th>Destino</th>
+                                        <th>Tipo</th>
+                                        <th>Estado</th>
+                                        <th>Monto</th>
+                                        <th>Deducible</th>
+                                        <th>Total a pagar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaInformeGuias"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </section>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        type="module"
+        src="script/Script5.js"
+    ></script>
+
+</body>
+
+</html>

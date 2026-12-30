@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">🧾</span>
+            <div>
+                <h1>Módulo de Facturación</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver a módulos</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">VENTAS Y CLIENTES</span>
+                <h2>Facturas emitidas</h2>
+                <p>Registre facturas de clientes y adjunte sus documentos XML y PDF.</p>
+            </div>
+            <button id="btnNuevaFactura" class="btn btn-nuevo-compra" type="button">+ Nueva factura</button>
+        </section>
+
+        <section id="formularioFactura" class="compras-formulario" hidden>
+            <div class="compras-formulario-titulo">
+                <h3>Registrar factura</h3>
+                <button id="btnCerrarFactura" class="btn-cerrar-formulario" type="button" aria-label="Cerrar formulario">×</button>
+            </div>
+
+            <form id="formFactura">
+                <div class="compras-campos">
+                    <div class="campo">
+                        <label for="facturaCliente">Cliente</label>
+                        <input id="facturaCliente" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="facturaIdentificacion">Identificación del cliente</label>
+                        <input id="facturaIdentificacion" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaNumero">N.º factura / consecutivo</label>
+                        <input id="facturaNumero" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="facturaFecha">Fecha de emisión</label>
+                        <input id="facturaFecha" type="date" required>
+                    </div>
+                    <div class="campo">
+                        <label for="facturaVencimiento">Fecha de vencimiento</label>
+                        <input id="facturaVencimiento" type="date">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaSubtotal">Subtotal</label>
+                        <input id="facturaSubtotal" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaImpuesto">IVA / impuesto</label>
+                        <input id="facturaImpuesto" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaTotal">Total</label>
+                        <input id="facturaTotal" type="number" min="0" step="0.01" required>
+                    </div>
+                    <div class="campo">
+                        <label for="facturaEstado">Estado</label>
+                        <select id="facturaEstado">
+                            <option>Pendiente</option>
+                            <option>Pagada</option>
+                            <option>Vencida</option>
+                            <option>Anulada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo facturacion-descripcion">
+                    <label for="facturaDescripcion">Descripción / detalle</label>
+                    <textarea id="facturaDescripcion" rows="3" placeholder="Servicios o productos facturados"></textarea>
+                </div>
+
+                <div class="compras-archivos">
+                    <div class="campo">
+                        <label for="facturaXml">Factura XML</label>
+                        <input id="facturaXml" type="file" accept=".xml,text/xml,application/xml">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaPdf">Factura PDF</label>
+                        <input id="facturaPdf" type="file" accept=".pdf,application/pdf">
+                    </div>
+                </div>
+
+                <div class="compras-formulario-acciones">
+                    <span id="facturaMensaje" class="compras-mensaje" role="status"></span>
+                    <button class="btn btn-nuevo-compra" type="submit">Guardar factura</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Facturas registradas</h3>
+                    <p id="facturasResumen">Cargando facturas...</p>
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnInformeFacturas" class="btn btn-nuevo-compra" type="button">Informe PDF</button>
+                    <button id="btnExportarFacturasXml" class="btn btn-exportar" type="button">Exportar XML</button>
+                </div>
+            </div>
+            <div class="gastos-filtros facturacion-filtros">
+                <div class="campo">
+                    <label for="filtroClienteFactura">Cliente</label>
+                    <select id="filtroClienteFactura">
+                        <option value="">Todos los clientes</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="filtroFacturaDesde">Fecha desde</label>
+                    <input id="filtroFacturaDesde" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroFacturaHasta">Fecha hasta</label>
+                    <input id="filtroFacturaHasta" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroFacturaTexto">Palabra clave</label>
+                    <input id="filtroFacturaTexto" type="text" placeholder="Número, cliente o descripción">
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnLimpiarFiltrosFacturas" class="compras-boton" type="button">Limpiar</button>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla facturacion-tabla">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Factura</th>
+                            <th>Descripción</th>
+                            <th>Subtotal</th>
+                            <th>IVA</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Documentos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaFacturas"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script type="module" src="script/facturacion.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">🛒</span>
+            <div>
+                <h1>Módulo de Compras</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver al sistema</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">REGISTRO OPERATIVO</span>
+                <h2>Compras</h2>
+                <p>Registre todas las compras y adjunte sus documentos XML y PDF.</p>
+            </div>
+            <button id="btnNuevoCompra" class="btn btn-nuevo-compra" type="button">+ Nueva compra</button>
+        </section>
+
+        <section id="formularioCompra" class="compras-formulario" hidden>
+            <div class="compras-formulario-titulo">
+                <h3>Registrar compra</h3>
+                <button id="btnCerrarCompra" class="btn-cerrar-formulario" type="button" aria-label="Cerrar formulario">×</button>
+            </div>
+
+            <form id="formCompra">
+                <div class="compras-campos">
+                    <div class="campo">
+                        <label for="compraProveedor">Proveedor</label>
+                        <input id="compraProveedor" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="compraFactura">N.º factura / documento</label>
+                        <input id="compraFactura" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="compraFecha">Fecha</label>
+                        <input id="compraFecha" type="date" required>
+                    </div>
+                    <div class="campo">
+                        <label for="compraSubtotal">Subtotal</label>
+                        <input id="compraSubtotal" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="compraImpuesto">Impuesto</label>
+                        <input id="compraImpuesto" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="compraTotal">Total</label>
+                        <input id="compraTotal" type="number" min="0" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="campo compras-descripcion">
+                    <label for="compraDescripcion">Descripción / detalle de la compra</label>
+                    <textarea id="compraDescripcion" rows="3" placeholder="Productos o servicios adquiridos"></textarea>
+                </div>
+
+                <section id="productosCompraPanel" class="productos-compra-panel" hidden>
+                    <h4>Productos detectados en el XML</h4>
+                    <div class="tabla-contenedor compras-tabla-contenedor">
+                        <table class="compras-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Cantidad</th>
+                                    <th>Unidad</th>
+                                    <th>Precio unitario</th>
+                                    <th>Total línea</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaProductosCompra"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="compras-archivos">
+                    <div class="campo">
+                        <label for="compraXml">Documento XML</label>
+                        <input id="compraXml" type="file" accept=".xml,text/xml,application/xml">
+                    </div>
+                    <div class="campo">
+                        <label for="compraPdf">Documento PDF</label>
+                        <input id="compraPdf" type="file" accept=".pdf,application/pdf">
+                    </div>
+                </div>
+
+                <div class="compras-formulario-acciones">
+                    <span id="compraMensaje" class="compras-mensaje"></span>
+                    <button class="btn btn-nuevo-compra" type="submit">Guardar compra</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="visorXmlCompra" class="compras-visor-xml" hidden>
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Contenido del XML</h3>
+                    <p id="visorXmlNombre"></p>
+                </div>
+                <button id="btnCerrarXml" class="btn-cerrar-formulario" type="button" aria-label="Cerrar contenido XML">×</button>
+            </div>
+            <pre id="contenidoXmlCompra" class="compras-xml-contenido"></pre>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Compras registradas</h3>
+                    <p id="comprasResumen">0 compras</p>
+                </div>
+                <button id="btnExportarComprasXml" class="btn btn-exportar" type="button">Exportar XML</button>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Proveedor</th>
+                            <th>Factura</th>
+                            <th>Descripción</th>
+                            <th>Total</th>
+                            <th>Archivos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCompras"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script/compras.js"></script>
+</body>
+</html>

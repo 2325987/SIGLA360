@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activos | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">🏢</span>
+            <div>
+                <h1>Módulo de Activos</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver a módulos</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">BIENES EMPRESARIALES</span>
+                <h2>Registro de activos</h2>
+                <p>Complete la ficha técnica y administrativa de cada activo adquirido.</p>
+            </div>
+            <button id="btnNuevoActivo" class="btn btn-nuevo-compra" type="button">+ Nuevo activo</button>
+        </section>
+
+        <section id="formularioActivo" class="compras-formulario" hidden>
+            <div class="compras-formulario-titulo">
+                <h3 id="tituloFormularioActivo">Registrar activo</h3>
+                <button id="btnCerrarActivo" class="btn-cerrar-formulario" type="button" aria-label="Cerrar formulario">×</button>
+            </div>
+
+            <form id="formActivo">
+                <input id="activoId" type="hidden">
+                <div class="compras-campos activos-campos">
+                    <div class="campo">
+                        <label for="activoCodigo">Código / número de activo</label>
+                        <input id="activoCodigo" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="activoNombre">Descripción del activo</label>
+                        <input id="activoNombre" type="text" required>
+                    </div>
+                    <div class="campo">
+                        <label for="activoCategoria">Tipo / categoría</label>
+                        <select id="activoCategoria" required>
+                            <option value="">Seleccione</option>
+                            <option>Vehículo</option>
+                            <option>Equipo de cómputo</option>
+                            <option>Maquinaria</option>
+                            <option>Mobiliario</option>
+                            <option>Herramienta</option>
+                            <option>Equipo eléctrico</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="activoMarca">Marca</label>
+                        <input id="activoMarca" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoModelo">Modelo</label>
+                        <input id="activoModelo" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoSerie">Serie / chasis</label>
+                        <input id="activoSerie" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoPlaca">Placa</label>
+                        <input id="activoPlaca" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoProveedor">Proveedor</label>
+                        <input id="activoProveedor" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoFactura">Factura / documento</label>
+                        <input id="activoFactura" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoFechaCompra">Fecha de compra</label>
+                        <input id="activoFechaCompra" type="date" required>
+                    </div>
+                    <div class="campo">
+                        <label for="activoCosto">Costo</label>
+                        <input id="activoCosto" type="number" min="0" step="0.01" required>
+                    </div>
+                    <div class="campo">
+                        <label for="activoVidaUtil">Vida útil (años)</label>
+                        <input id="activoVidaUtil" type="number" min="0" step="0.1" value="5">
+                    </div>
+                    <div class="campo">
+                        <label for="activoUbicacion">Ubicación</label>
+                        <input id="activoUbicacion" type="text" placeholder="Oficina, taller, vehículo">
+                    </div>
+                    <div class="campo">
+                        <label for="activoResponsable">Responsable</label>
+                        <input id="activoResponsable" type="text">
+                    </div>
+                    <div class="campo">
+                        <label for="activoEstado">Estado</label>
+                        <select id="activoEstado" required>
+                            <option>Disponible</option>
+                            <option>En uso</option>
+                            <option>En mantenimiento</option>
+                            <option>Fuera de servicio</option>
+                            <option>Dado de baja</option>
+                        </select>
+                    </div>
+                </div>
+                <fieldset class="activos-depreciacion">
+                    <legend>Depreciación</legend>
+                    <div class="activos-depreciacion-grid">
+                        <article>
+                            <span>Depreciación diaria</span>
+                            <strong id="activoDepreciacionDiaria">₡0.00</strong>
+                        </article>
+                        <article>
+                            <span>Depreciación mensual</span>
+                            <strong id="activoDepreciacionMensual">₡0.00</strong>
+                        </article>
+                        <article>
+                            <span>Depreciación anual</span>
+                            <strong id="activoDepreciacionAnual">₡0.00</strong>
+                        </article>
+                    </div>
+                </fieldset>
+                <div class="campo activos-observaciones">
+                    <label for="activoObservaciones">Observaciones / características</label>
+                    <textarea id="activoObservaciones" rows="3"></textarea>
+                </div>
+                <div class="compras-formulario-acciones">
+                    <span id="activoMensaje" class="compras-mensaje"></span>
+                    <button class="btn btn-nuevo-compra" type="submit">Guardar ficha</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Activos registrados</h3>
+                    <p id="activosResumen">Cargando activos...</p>
+                </div>
+            </div>
+            <div class="gastos-filtros activos-filtros">
+                <div class="campo">
+                    <label for="filtroActivoCategoria">Tipo / categoría</label>
+                    <select id="filtroActivoCategoria">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="filtroActivoEstado">Estado</label>
+                    <select id="filtroActivoEstado">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="filtroActivoTexto">Palabra clave</label>
+                    <input id="filtroActivoTexto" type="text" placeholder="Código, nombre, serie o placa">
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnLimpiarFiltrosActivos" class="compras-boton" type="button">Limpiar</button>
+                    <button id="btnInformeActivos" class="btn btn-exportar" type="button">Ficha / informe PDF</button>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla activos-tabla">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Activo</th>
+                            <th>Categoría</th>
+                            <th>Marca / modelo</th>
+                            <th>Serie / placa</th>
+                            <th>Proveedor</th>
+                            <th>Fecha compra</th>
+                            <th>Costo</th>
+                            <th>Depreciación diaria</th>
+                            <th>Depreciación mensual</th>
+                            <th>Depreciación anual</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaActivos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script/activos.js"></script>
+</body>
+</html>

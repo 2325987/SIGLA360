@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">📦</span>
+            <div>
+                <h1>Módulo de Inventario</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver a módulos</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">EXISTENCIAS</span>
+                <h2>Inventario de productos</h2>
+                <p>Los productos de compras se agrupan por código o nombre y sus cantidades se acumulan.</p>
+            </div>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Productos en inventario</h3>
+                    <p id="inventarioResumen">Cargando inventario...</p>
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnPasarGastos" class="btn btn-nuevo-compra" type="button">
+                        Pasar seleccionados a gastos
+                    </button>
+                    <button id="btnInformeInventarioPdf" class="btn btn-exportar" type="button">
+                        Informe PDF
+                    </button>
+                    <button id="btnInformeInventarioExcel" class="btn btn-exportar" type="button">
+                        Exportar Excel
+                    </button>
+                </div>
+            </div>
+            <div class="gastos-filtros inventario-filtros">
+                <div class="campo">
+                    <label for="filtroProveedorInventario">Proveedor</label>
+                    <select id="filtroProveedorInventario">
+                        <option value="">Todos los proveedores</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="filtroFechaInventarioDesde">Fecha desde</label>
+                    <input id="filtroFechaInventarioDesde" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroFechaInventarioHasta">Fecha hasta</label>
+                    <input id="filtroFechaInventarioHasta" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroProductoInventario">Producto</label>
+                    <input id="filtroProductoInventario" type="text" placeholder="Nombre o código">
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnLimpiarFiltrosInventario" class="compras-boton" type="button">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Proveedor</th>
+                            <th>Cantidad total</th>
+                            <th>Unidad</th>
+                            <th>Subtotal</th>
+                            <th>IVA</th>
+                            <th>Total</th>
+                            <th>Cantidad a gasto</th>
+                            <th>Compras</th>
+                            <th>Última actualización</th>
+                            <th>Seleccionar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaInventario"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="script/inventario.js"></script>
+</body>
+</html>

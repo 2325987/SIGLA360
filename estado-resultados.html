@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de resultados | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">📈</span>
+            <div>
+                <h1>Estado de resultados</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="contabilidad.html">← Volver a Contabilidad</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">REPORTE FINANCIERO</span>
+                <h2>Resultados del período</h2>
+                <p>Ingresos menos compras de inventario para obtener la utilidad bruta; los gastos se deducen para calcular la utilidad neta.</p>
+            </div>
+            <button id="btnImprimirResultados" class="btn btn-exportar" type="button">Imprimir / Guardar PDF</button>
+        </section>
+
+        <section class="compras-listado resultados-periodo">
+            <div class="gastos-filtros resultados-filtros">
+                <div class="campo">
+                    <label for="resultadoFechaDesde">Desde</label>
+                    <input id="resultadoFechaDesde" type="date">
+                </div>
+                <div class="campo">
+                    <label for="resultadoFechaHasta">Hasta</label>
+                    <input id="resultadoFechaHasta" type="date">
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnAplicarPeriodo" class="btn btn-nuevo-compra" type="button">Aplicar período</button>
+                    <button id="btnPeriodoCompleto" class="compras-boton" type="button">Todo el historial</button>
+                </div>
+            </div>
+            <p id="resultadosEstado" class="resultados-estado" role="status">Cargando información financiera...</p>
+        </section>
+
+        <section class="resultados-tarjetas" aria-label="Resumen financiero">
+            <article class="resultados-tarjeta">
+                <span>Ingresos por facturación</span>
+                <strong id="resultadoIngresos">₡0.00</strong>
+                <small id="resultadoCantidadFacturas">0 facturas</small>
+            </article>
+            <article class="resultados-tarjeta">
+                <span>Compras de inventario</span>
+                <strong id="resultadoCompras">− ₡0.00</strong>
+                <small id="resultadoCantidadCompras">0 compras</small>
+            </article>
+            <article class="resultados-tarjeta resultados-tarjeta-bruta">
+                <span>Utilidad bruta</span>
+                <strong id="resultadoUtilidadBruta">₡0.00</strong>
+                <small id="resultadoMargenBruto">Margen bruto: 0.00%</small>
+            </article>
+            <article class="resultados-tarjeta">
+                <span>Gastos</span>
+                <strong id="resultadoGastos">− ₡0.00</strong>
+                <small id="resultadoCantidadGastos">0 registros</small>
+            </article>
+            <article class="resultados-tarjeta resultados-tarjeta-neta">
+                <span>Utilidad neta</span>
+                <strong id="resultadoUtilidadNeta">₡0.00</strong>
+                <small id="resultadoMargenNeto">Margen neto: 0.00%</small>
+            </article>
+        </section>
+
+        <section class="compras-listado resultados-estado-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Estado de resultados</h3>
+                    <p id="resultadoPeriodoEtiqueta">Período completo</p>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla resultados-tabla">
+                    <tbody>
+                        <tr class="resultados-fila-grupo">
+                            <th colspan="2">Ingresos</th>
+                        </tr>
+                        <tr>
+                            <td>Ingresos por facturas emitidas</td>
+                            <td id="lineaIngresos">₡0.00</td>
+                        </tr>
+                        <tr class="resultados-fila-grupo">
+                            <th colspan="2">Costo de ventas</th>
+                        </tr>
+                        <tr>
+                            <td>(−) Compras de inventario</td>
+                            <td id="lineaCompras">₡0.00</td>
+                        </tr>
+                        <tr class="resultados-fila-destacada">
+                            <th>Utilidad bruta</th>
+                            <th id="lineaUtilidadBruta">₡0.00</th>
+                        </tr>
+                        <tr class="resultados-fila-grupo">
+                            <th colspan="2">Gastos del período</th>
+                        </tr>
+                        <tr>
+                            <td>(−) Gastos registrados</td>
+                            <td id="lineaGastos">₡0.00</td>
+                        </tr>
+                        <tr class="resultados-fila-final">
+                            <th>Utilidad neta</th>
+                            <th id="lineaUtilidadNeta">₡0.00</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="resultados-nota">Cálculo: utilidad bruta = ingresos − compras de inventario. Utilidad neta = utilidad bruta − gastos.</p>
+        </section>
+    </main>
+
+    <script type="module" src="script/estadoResultados.js"></script>
+</body>
+</html>

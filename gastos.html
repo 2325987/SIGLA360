@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastos | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">💳</span>
+            <div>
+                <h1>Módulo de Gastos</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver a módulos</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">CONTROL OPERATIVO</span>
+                <h2>Gastos registrados</h2>
+                <p>Productos trasladados desde el inventario como gastos.</p>
+            </div>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Detalle de gastos</h3>
+                    <p id="gastosResumen">Cargando gastos...</p>
+                </div>
+                <strong id="gastosTotal">₡0.00</strong>
+            </div>
+            <div class="gastos-filtros">
+                <div class="campo">
+                    <label for="filtroProveedorGasto">Proveedor</label>
+                    <select id="filtroProveedorGasto">
+                        <option value="">Todos los proveedores</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="filtroFechaDesde">Fecha desde</label>
+                    <input id="filtroFechaDesde" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroFechaHasta">Fecha hasta</label>
+                    <input id="filtroFechaHasta" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroPalabraGasto">Palabra clave</label>
+                    <input id="filtroPalabraGasto" type="text" placeholder="Producto, código o proveedor">
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnLimpiarFiltrosGasto" class="compras-boton" type="button">Limpiar</button>
+                    <button id="btnInformeGastos" class="btn btn-nuevo-compra" type="button">Generar informe</button>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Proveedor</th>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Unidad</th>
+                            <th>Precio unitario</th>
+                            <th>Gasto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaGastos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script/gastos.js"></script>
+</body>
+</html>

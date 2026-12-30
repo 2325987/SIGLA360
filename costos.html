@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costos por viaje | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">🧮</span>
+            <div>
+                <h1>Módulo de Costos</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver a módulos</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">ANÁLISIS OPERATIVO</span>
+                <h2>Costo por viaje</h2>
+                <p>Ingrese distancia, rendimiento del vehículo y gastos del viaje para calcular el costo total.</p>
+            </div>
+        </section>
+
+        <section class="compras-formulario">
+            <form id="formCostos">
+                <div class="compras-campos costos-campos">
+                    <div class="campo">
+                        <label for="costoFecha">Fecha</label>
+                        <input id="costoFecha" type="date">
+                    </div>
+                    <div class="campo">
+                        <label for="costoVehiculo">Vehículo / placa</label>
+                        <input id="costoVehiculo" type="text" placeholder="Ejemplo: camión placa ABC123">
+                    </div>
+                    <div class="campo">
+                        <label for="costoRuta">Ruta / descripción</label>
+                        <input id="costoRuta" type="text" placeholder="Origen - destino">
+                    </div>
+                    <div class="campo">
+                        <label for="costoDistancia">Distancia (km)</label>
+                        <input id="costoDistancia" type="number" min="0" step="0.1" value="0" required>
+                    </div>
+                    <div class="campo">
+                        <label for="costoRendimiento">Rendimiento (km por litro)</label>
+                        <input id="costoRendimiento" type="number" min="0" step="0.1" value="0" required>
+                    </div>
+                    <div class="campo">
+                        <label for="costoPrecioCombustible">Precio combustible por litro (₡)</label>
+                        <input id="costoPrecioCombustible" type="number" min="0" step="0.01" value="0" required>
+                    </div>
+                    <div class="campo">
+                        <label for="costoChofer">Chofer / salarios (₡)</label>
+                        <input id="costoChofer" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="costoPeajes">Peajes (₡)</label>
+                        <input id="costoPeajes" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="costoMantenimiento">Mantenimiento (₡)</label>
+                        <input id="costoMantenimiento" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="costoViaticos">Viáticos (₡)</label>
+                        <input id="costoViaticos" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="costoCarga">Carga / descarga (₡)</label>
+                        <input id="costoCarga" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="costoOtros">Otros costos (₡)</label>
+                        <input id="costoOtros" type="number" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+
+                <div id="costosMensaje" class="compras-mensaje" role="status"></div>
+                <div class="costos-acciones">
+                    <button id="btnLimpiarCostos" class="compras-boton" type="button">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="costos-resultados" aria-live="polite">
+            <article class="costos-indicador">
+                <span>Combustible estimado</span>
+                <strong id="resultadoLitros">0.00 L</strong>
+                <small id="resultadoCostoCombustible">₡0.00</small>
+            </article>
+            <article class="costos-indicador costos-indicador-total">
+                <span>Costo total del viaje</span>
+                <strong id="resultadoCostoTotal">₡0.00</strong>
+                <small id="resultadoCostoKilometro">₡0.00 por km</small>
+            </article>
+        </section>
+
+        <section class="compras-listado costos-desglose">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Desglose de costos</h3>
+                    <p id="resumenViaje">Complete los datos para ver el cálculo.</p>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Costo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaDesgloseCostos"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="script/costos.js"></script>
+</body>
+</html>
