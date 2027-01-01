@@ -14,3 +14,7 @@ Las guías y la configuración se guardan en IndexedDB. Los datos existentes en 
 Después del inicio de sesión se muestra el centro de módulos. **Transportes** abre el registro de guías, **Informes** abre el panel de análisis, **Compras** abre una página independiente y **Inventario** muestra las existencias registradas.
 
 En Compras se pueden registrar proveedores, facturas, fechas, montos y detalles. Al cargar un XML compatible, el sistema lee las líneas de producto, combina líneas del mismo código o nombre y muestra cantidades y precios; al guardar la factura, suma las cantidades al Inventario sin duplicar productos ni contar dos veces la misma factura. El XML actualizado exporta los datos editados y la lista de productos; también se conservan los adjuntos originales. Si se elimina una compra, las cantidades de inventario se revierten.
+
+## Copia de seguridad
+
+Desde el centro de módulos puede usar **Descargar respaldo** para guardar todos los datos de IndexedDB y los adjuntos XML/PDF en un archivo JSON plano. **Recuperar respaldo** permite seleccionar ese archivo y reemplazar los datos locales actuales por el contenido restaurado.

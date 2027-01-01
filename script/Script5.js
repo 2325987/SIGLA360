@@ -4,7 +4,9 @@ import {
     modificarGuiaLocal,
     eliminarGuiaLocal,
     obtenerConfiguracion,
-    guardarConfiguracion
+    guardarConfiguracion,
+    exportarBaseDatosCompleta,
+    importarBaseDatosCompleta
 } from "./localDatabase.js";
 
 // ============================================================
@@ -92,6 +94,18 @@ const sistema =
 
 const cerrarSesion =
     document.getElementById("cerrarSesion");
+
+const btnExportarDatos =
+    document.getElementById("btnExportarDatos");
+
+const btnImportarDatos =
+    document.getElementById("btnImportarDatos");
+
+const archivoRespaldo =
+    document.getElementById("archivoRespaldo");
+
+const mensajeRespaldo =
+    document.getElementById("mensajeRespaldo");
 
 
 // ============================================================
@@ -3462,6 +3476,133 @@ if (btnExportarPdf) {
     btnExportarPdf.addEventListener(
         "click",
         exportarInformePDF
+    );
+}
+
+async function exportarTodosLosDatos() {
+    if (mensajeRespaldo) {
+        mensajeRespaldo.textContent = "Preparando respaldo...";
+    }
+
+    try {
+        const datos = await exportarBaseDatosCompleta();
+        const almacenamientoLocal = {};
+
+        for (let indice = 0; indice < localStorage.length; indice++) {
+            const clave = localStorage.key(indice);
+            if (clave) {
+                almacenamientoLocal[clave] = localStorage.getItem(clave);
+            }
+        }
+
+        const respaldo = {
+            formato: "SIGLA360-respaldo",
+            version: 1,
+            fecha: new Date().toISOString(),
+            datos,
+            localStorage: almacenamientoLocal
+        };
+        const contenido =
+            JSON.stringify(respaldo, null, 2);
+        const url =
+            URL.createObjectURL(
+                new Blob([contenido], {
+                    type: "application/json;charset=utf-8"
+                })
+            );
+        const enlace = document.createElement("a");
+        enlace.href = url;
+        enlace.download =
+            `SIGLA360-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.append(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(url);
+
+        if (mensajeRespaldo) {
+            mensajeRespaldo.textContent =
+                "Respaldo descargado correctamente.";
+        }
+    } catch (error) {
+        if (mensajeRespaldo) {
+            mensajeRespaldo.textContent =
+                `No se pudo crear el respaldo: ${error.message}`;
+        }
+    }
+}
+
+async function recuperarTodosLosDatos(archivo) {
+    if (!archivo) {
+        return;
+    }
+
+    try {
+        const respaldo =
+            JSON.parse(await archivo.text());
+
+        if (
+            respaldo.formato !== "SIGLA360-respaldo" ||
+            !respaldo.datos
+        ) {
+            throw new Error(
+                "El archivo seleccionado no es un respaldo válido de SIGLA360."
+            );
+        }
+
+        if (!window.confirm(
+            "Esta acción reemplazará todos los datos actuales. ¿Desea continuar?"
+        )) {
+            return;
+        }
+
+        await importarBaseDatosCompleta(respaldo.datos);
+
+        if (respaldo.localStorage && typeof respaldo.localStorage === "object") {
+            const clavesActuales =
+                Array.from(
+                    { length: localStorage.length },
+                    (_, indice) => localStorage.key(indice)
+                ).filter(Boolean);
+
+            clavesActuales.forEach(clave => localStorage.removeItem(clave));
+            Object.entries(respaldo.localStorage).forEach(([clave, valor]) => {
+                localStorage.setItem(clave, String(valor ?? ""));
+            });
+        }
+
+        if (mensajeRespaldo) {
+            mensajeRespaldo.textContent =
+                "Datos recuperados correctamente.";
+        }
+        window.location.reload();
+    } catch (error) {
+        if (mensajeRespaldo) {
+            mensajeRespaldo.textContent =
+                `No se pudo recuperar el respaldo: ${error.message}`;
+        }
+    } finally {
+        if (archivoRespaldo) {
+            archivoRespaldo.value = "";
+        }
+    }
+}
+
+if (btnExportarDatos) {
+    btnExportarDatos.addEventListener(
+        "click",
+        exportarTodosLosDatos
+    );
+}
+
+if (btnImportarDatos && archivoRespaldo) {
+    btnImportarDatos.addEventListener(
+        "click",
+        () => archivoRespaldo.click()
+    );
+
+    archivoRespaldo.addEventListener(
+        "change",
+        () => recuperarTodosLosDatos(archivoRespaldo.files?.[0])
     );
 }
 

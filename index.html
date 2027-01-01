@@ -329,6 +329,21 @@
                         <span class="modulo-flecha">→</span>
                     </button>
                 </section>
+
+                <section class="tarjeta" aria-label="Copia de seguridad">
+                    <h3>Copia de seguridad de todos los datos</h3>
+                    <p>Guarde un archivo JSON plano o recupere todos los datos previamente respaldados.</p>
+                    <div class="acciones-informe">
+                        <button id="btnExportarDatos" class="btn btn-exportar" type="button">
+                            Descargar respaldo
+                        </button>
+                        <button id="btnImportarDatos" class="btn btn-nuevo-compra" type="button">
+                            Recuperar respaldo
+                        </button>
+                        <input id="archivoRespaldo" type="file" accept=".json,application/json" hidden>
+                    </div>
+                    <p id="mensajeRespaldo" class="mensaje" role="status"></p>
+                </section>
             </main>
         </section>
 

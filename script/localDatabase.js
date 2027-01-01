@@ -512,3 +512,135 @@ export function eliminarFacturaLocal(id) {
         return null;
     });
 }
+
+export async function exportarBaseDatosCompleta() {
+    const nombresStores = [
+        STORE_GUIAS,
+        STORE_CONFIG,
+        STORE_COMPRAS,
+        STORE_INVENTARIO,
+        STORE_GASTOS,
+        STORE_ACTIVOS,
+        STORE_FACTURAS
+    ];
+
+    const db = await abrirBaseDatos();
+    const datos = {};
+
+    for (const nombreStore of nombresStores) {
+        datos[nombreStore] = await new Promise((resolve, reject) => {
+            const transaccion = db.transaction(nombreStore, "readonly");
+            const solicitud = transaccion.objectStore(nombreStore).getAll();
+            solicitud.onsuccess = () => resolve(solicitud.result);
+            solicitud.onerror = () => reject(solicitud.error);
+        });
+    }
+
+    return convertirDatosParaArchivo(datos);
+}
+
+async function convertirDatosParaArchivo(valor) {
+    if (valor instanceof Blob) {
+        const buffer = await valor.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        let binario = "";
+        const fragmento = 0x8000;
+
+        for (let indice = 0; indice < bytes.length; indice += fragmento) {
+            binario += String.fromCharCode(...bytes.subarray(indice, indice + fragmento));
+        }
+
+        return {
+            __tipoArchivoPlano: "Blob",
+            nombre: valor.name || "",
+            tipo: valor.type || "application/octet-stream",
+            datos: btoa(binario)
+        };
+    }
+
+    if (Array.isArray(valor)) {
+        return Promise.all(valor.map(item => convertirDatosParaArchivo(item)));
+    }
+
+    if (valor && typeof valor === "object") {
+        const resultado = {};
+        for (const [clave, contenido] of Object.entries(valor)) {
+            resultado[clave] = await convertirDatosParaArchivo(contenido);
+        }
+        return resultado;
+    }
+
+    return valor;
+}
+
+function restaurarDatoDesdeArchivo(valor) {
+    if (
+        valor &&
+        typeof valor === "object" &&
+        valor.__tipoArchivoPlano === "Blob"
+    ) {
+        const binario = atob(valor.datos || "");
+        const bytes = new Uint8Array(binario.length);
+        for (let indice = 0; indice < binario.length; indice++) {
+            bytes[indice] = binario.charCodeAt(indice);
+        }
+        const archivo = new Blob([bytes], { type: valor.tipo || "application/octet-stream" });
+        if (valor.nombre) {
+            Object.defineProperty(archivo, "name", { value: valor.nombre });
+        }
+        return archivo;
+    }
+
+    if (Array.isArray(valor)) {
+        return valor.map(item => restaurarDatoDesdeArchivo(item));
+    }
+
+    if (valor && typeof valor === "object") {
+        const resultado = {};
+        for (const [clave, contenido] of Object.entries(valor)) {
+            resultado[clave] = restaurarDatoDesdeArchivo(contenido);
+        }
+        return resultado;
+    }
+
+    return valor;
+}
+
+export async function importarBaseDatosCompleta(datos) {
+    if (!datos || typeof datos !== "object") {
+        throw new Error("El archivo de respaldo no contiene datos válidos.");
+    }
+
+    const nombresPermitidos = new Set([
+        STORE_GUIAS,
+        STORE_CONFIG,
+        STORE_COMPRAS,
+        STORE_INVENTARIO,
+        STORE_GASTOS,
+        STORE_ACTIVOS,
+        STORE_FACTURAS
+    ]);
+
+    const db = await abrirBaseDatos();
+    await new Promise((resolve, reject) => {
+        const nombresStores = Array.from(nombresPermitidos);
+        const transaccion = db.transaction(nombresStores, "readwrite");
+
+        transaccion.oncomplete = () => resolve();
+        transaccion.onerror = () => reject(transaccion.error);
+        transaccion.onabort = () => reject(transaccion.error || new Error("No se pudo restaurar el respaldo."));
+
+        for (const nombreStore of nombresStores) {
+            const store = transaccion.objectStore(nombreStore);
+            store.clear();
+
+            const registros = Array.isArray(datos[nombreStore])
+                ? datos[nombreStore]
+                : [];
+
+            for (const registroPlano of registros) {
+                store.put(restaurarDatoDesdeArchivo(registroPlano));
+            }
+        }
+    });
+}
