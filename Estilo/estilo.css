@@ -33,6 +33,17 @@ body {
     color: #1e293b;
 
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#sistema {
+    flex: 1;
+}
+
+#sistema:not(.sistema-oculto) {
+    display: flex !important;
+    flex-direction: column;
 }
 
 
@@ -1751,7 +1762,7 @@ footer {
     padding:
         22px 15px;
 
-    margin-top: 40px;
+    margin-top: auto;
 
     border-top:
         4px solid
