@@ -255,6 +255,16 @@ function aplicarPdf(textoPdf) {
         obtenerValorPdf(texto, [
             /(?:subtotal|total\s*venta|venta\s*(?:gravada|neta))[\s:]*([₡$]?[\d.,]+\s*)/i
         ], { captura: 1 });
+    const exento =
+        obtenerValorPdf(texto, [
+            /(?:venta|monto)\s*exenta[\s:]*([₡$]?[\d.,]+\s*)/i,
+            /exento[\s:]*([₡$]?[\d.,]+\s*)/i
+        ], { captura: 1 });
+    const gravado =
+        obtenerValorPdf(texto, [
+            /(?:venta|monto)\s*gravada[\s:]*([₡$]?[\d.,]+\s*)/i,
+            /gravado[\s:]*([₡$]?[\d.,]+\s*)/i
+        ], { captura: 1 });
 
     const impuesto =
         obtenerValorPdf(texto, [
@@ -286,6 +296,8 @@ function aplicarPdf(textoPdf) {
         document.getElementById("facturaVencimiento").value = convertirFechaFactura(vencimiento);
     }
     if (subtotal) document.getElementById("facturaSubtotal").value = convertirMontoFactura(subtotal);
+    if (exento) document.getElementById("facturaExento").value = convertirMontoFactura(exento);
+    if (gravado) document.getElementById("facturaGravado").value = convertirMontoFactura(gravado);
     if (impuesto) document.getElementById("facturaImpuesto").value = convertirMontoFactura(impuesto);
     if (total) document.getElementById("facturaTotal").value = convertirMontoFactura(total);
     if (descripcion) document.getElementById("facturaDescripcion").value = descripcion;
@@ -338,6 +350,20 @@ function aplicarXml(documento) {
         obtenerValorXml(documento, ["FechaEmision", "Fecha"]);
     const subtotal =
         obtenerValorXml(documento, ["TotalVenta", "SubTotal", "Subtotal"]);
+    const exento =
+        obtenerValorXml(documento, [
+            "TotalVentaExenta",
+            "VentaExenta",
+            "MontoExento",
+            "Exento"
+        ]);
+    const gravado =
+        obtenerValorXml(documento, [
+            "TotalVentaGravada",
+            "VentaGravada",
+            "MontoGravado",
+            "Gravado"
+        ]);
     const impuesto =
         obtenerValorXml(documento, ["TotalImpuesto", "Impuesto"]);
     const total =
@@ -374,6 +400,14 @@ function aplicarXml(documento) {
     if (subtotal) {
         document.getElementById("facturaSubtotal").value =
             convertirMontoFactura(subtotal);
+    }
+    if (exento) {
+        document.getElementById("facturaExento").value =
+            convertirMontoFactura(exento);
+    }
+    if (gravado) {
+        document.getElementById("facturaGravado").value =
+            convertirMontoFactura(gravado);
     }
     if (impuesto) {
         document.getElementById("facturaImpuesto").value =
@@ -465,6 +499,8 @@ function generarXmlFactura(factura) {
   <FechaVencimiento>${escaparXml(factura.vencimiento)}</FechaVencimiento>
   <Descripcion>${escaparXml(factura.descripcion)}</Descripcion>
   <Subtotal>${(Number(factura.subtotal) || 0).toFixed(2)}</Subtotal>
+  <Exento>${(Number(factura.exento) || 0).toFixed(2)}</Exento>
+  <Gravado>${(Number(factura.gravado) || 0).toFixed(2)}</Gravado>
   <Impuesto>${(Number(factura.impuesto) || 0).toFixed(2)}</Impuesto>
   <Total>${(Number(factura.total) || 0).toFixed(2)}</Total>
   <Estado>${escaparXml(factura.estado)}</Estado>
@@ -513,6 +549,28 @@ function imprimirInforme(facturasInforme, titulo) {
             (suma, factura) => suma + (Number(factura.total) || 0),
             0
         );
+    const subtotalGeneral =
+        facturasInforme.reduce(
+            (suma, factura) => suma + (Number(factura.subtotal) || 0),
+            0
+        );
+    const exentoGeneral =
+        facturasInforme.reduce(
+            (suma, factura) => suma + (Number(factura.exento) || 0),
+            0
+        );
+    const gravadoGeneral =
+        facturasInforme.reduce(
+            (suma, factura) => suma + (Number(factura.gravado) || (
+                Number(factura.exento) ? 0 : (Number(factura.subtotal) || 0)
+            )),
+            0
+        );
+    const ivaGeneral =
+        facturasInforme.reduce(
+            (suma, factura) => suma + (Number(factura.impuesto) || 0),
+            0
+        );
     const filas =
         facturasInforme.map(factura => `
             <tr>
@@ -521,6 +579,10 @@ function imprimirInforme(facturasInforme, titulo) {
                 <td>${escaparHtml(factura.numero)}</td>
                 <td>${escaparHtml(factura.descripcion || "—")}</td>
                 <td>${formatoMonto.format(Number(factura.subtotal) || 0)}</td>
+                <td>${formatoMonto.format(Number(factura.exento) || 0)}</td>
+                <td>${formatoMonto.format(Number(factura.gravado) || (
+                    Number(factura.exento) ? 0 : (Number(factura.subtotal) || 0)
+                ))}</td>
                 <td>${formatoMonto.format(Number(factura.impuesto) || 0)}</td>
                 <td>${formatoMonto.format(Number(factura.total) || 0)}</td>
                 <td>${escaparHtml(factura.estado)}</td>
@@ -534,31 +596,76 @@ function imprimirInforme(facturasInforme, titulo) {
             <meta charset="UTF-8">
             <title>${escaparHtml(titulo)}</title>
             <style>
-                body { font-family: Arial, sans-serif; color: #1e293b; padding: 28px; }
-                h1 { margin-bottom: 4px; }
-                h2 { color: #64748b; font-size: 15px; margin-top: 0; }
-                table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-                th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; font-size: 11px; }
-                th { background: #eff6ff; }
-                .total { text-align: right; font-size: 18px; margin-top: 16px; }
+                * { box-sizing: border-box; }
+                body { font-family: Arial, sans-serif; color: #172033; margin: 0; padding: 28px; background: #fff; }
+                .encabezado-informe { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 0 16px; border-bottom: 3px solid #1d4ed8; }
+                .encabezado-informe h1 { margin: 0 0 5px; font-size: 25px; letter-spacing: -0.3px; }
+                .encabezado-informe h2 { margin: 0; color: #64748b; font-size: 15px; font-weight: 500; }
+                .fecha-informe { text-align: right; color: #475569; font-size: 12px; line-height: 1.6; }
+                .resumen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 18px 0; }
+                .tarjeta-resumen { border: 1px solid #dbe3ee; border-radius: 6px; padding: 11px 10px; background: #f8fafc; }
+                .tarjeta-resumen.destacada { background: #eff6ff; border-color: #93b4ef; }
+                .tarjeta-resumen span { display: block; color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+                .tarjeta-resumen strong { display: block; color: #172033; font-size: 14px; }
+                .cantidad-facturas { margin: 0 0 10px; color: #475569; font-size: 12px; }
+                table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                th, td { border: 1px solid #d9e1ec; padding: 7px 6px; text-align: left; font-size: 9.5px; vertical-align: top; }
+                th { background: #1e3a5f; color: #fff; text-transform: uppercase; font-size: 8.5px; letter-spacing: 0.25px; }
+                tbody tr:nth-child(even) td { background: #f8fafc; }
+                td:nth-child(n+5), th:nth-child(n+5) { text-align: right; }
+                .pie-informe { display: flex; justify-content: space-between; margin-top: 14px; color: #64748b; font-size: 10px; }
+                @page { size: landscape; margin: 12mm; }
                 @media print { body { padding: 0; } }
             </style>
         </head>
         <body>
-            <h1>Transportes Ulate Cespedes</h1>
-            <h2>${escaparHtml(titulo)}</h2>
-            <p><strong>Generado:</strong> ${new Date().toLocaleString("es-CR")}</p>
+            <header class="encabezado-informe">
+                <div>
+                    <h1>Transportes Ulate Cespedes</h1>
+                    <h2>${escaparHtml(titulo)}</h2>
+                </div>
+                <div class="fecha-informe">
+                    <strong>Reporte financiero</strong><br>
+                    Generado: ${new Date().toLocaleString("es-CR")}
+                </div>
+            </header>
+            <section class="resumen">
+                <article class="tarjeta-resumen">
+                    <span>Subtotal</span>
+                    <strong>${formatoMonto.format(subtotalGeneral)}</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Exento</span>
+                    <strong>${formatoMonto.format(exentoGeneral)}</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Gravado</span>
+                    <strong>${formatoMonto.format(gravadoGeneral)}</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>IVA</span>
+                    <strong>${formatoMonto.format(ivaGeneral)}</strong>
+                </article>
+                <article class="tarjeta-resumen destacada">
+                    <span>Total</span>
+                    <strong>${formatoMonto.format(totalGeneral)}</strong>
+                </article>
+            </section>
+            <p class="cantidad-facturas"><strong>Facturas incluidas:</strong> ${facturasInforme.length}</p>
             <table>
                 <thead>
                     <tr>
                         <th>Fecha</th><th>Cliente</th><th>Factura</th>
-                        <th>Descripción</th><th>Subtotal</th><th>IVA</th>
+                        <th>Descripción</th><th>Subtotal</th><th>Exento</th><th>Gravado</th><th>IVA</th>
                         <th>Total</th><th>Estado</th>
                     </tr>
                 </thead>
                 <tbody>${filas}</tbody>
             </table>
-            <p class="total"><strong>Facturas: ${facturasInforme.length} | Total: ${formatoMonto.format(totalGeneral)}</strong></p>
+            <div class="pie-informe">
+                <span>Corporacion Ulate Cespedes y Asociados © 2026 CR</span>
+                <span>Diseñador: Juan Carlos Ulate Cardenal</span>
+            </div>
         </body>
         </html>
     `);
@@ -572,20 +679,57 @@ function renderizarFacturas() {
         obtenerFacturasFiltradas();
     tablaFacturas.replaceChildren();
 
+    const subtotal =
+        filtradas.reduce(
+            (suma, factura) => suma + (Number(factura.subtotal) || 0),
+            0
+        );
+    const exento =
+        filtradas.reduce(
+            (suma, factura) => suma + (Number(factura.exento) || 0),
+            0
+        );
+    const gravado =
+        filtradas.reduce(
+            (suma, factura) => suma + (Number(factura.gravado) || (
+                Number(factura.exento) ? 0 : (Number(factura.subtotal) || 0)
+            )),
+            0
+        );
+    const iva =
+        filtradas.reduce(
+            (suma, factura) => suma + (Number(factura.impuesto) || 0),
+            0
+        );
     const total =
         filtradas.reduce(
             (suma, factura) => suma + (Number(factura.total) || 0),
             0
         );
     document.getElementById("facturasResumen").textContent =
-        `${filtradas.length} ${filtradas.length === 1 ? "factura" : "facturas"} | Total: ${formatoMonto.format(total)}`;
+        `${filtradas.length} ${filtradas.length === 1 ? "factura" : "facturas"} | ` +
+        `Subtotal: ${formatoMonto.format(subtotal)} | Exento: ${formatoMonto.format(exento)} | ` +
+        `Gravado: ${formatoMonto.format(gravado)} | IVA: ${formatoMonto.format(iva)} | ` +
+        `Total: ${formatoMonto.format(total)}`;
+    document.getElementById("totalResumenSubtotal").textContent =
+        formatoMonto.format(subtotal);
+    document.getElementById("totalResumenExento").textContent =
+        formatoMonto.format(exento);
+    document.getElementById("totalResumenGravado").textContent =
+        formatoMonto.format(gravado);
+    document.getElementById("totalResumenIva").textContent =
+        formatoMonto.format(iva);
+    document.getElementById("totalResumenTotal").textContent =
+        formatoMonto.format(total);
+    document.getElementById("totalResumenCantidad").textContent =
+        `${filtradas.length} ${filtradas.length === 1 ? "factura" : "facturas"} incluidas`;
 
     if (filtradas.length === 0) {
         const fila =
             document.createElement("tr");
         const celda =
             document.createElement("td");
-        celda.colSpan = 10;
+        celda.colSpan = 12;
         celda.className = "compras-sin-registros";
         celda.textContent = "No hay facturas que coincidan con los filtros.";
         fila.append(celda);
@@ -601,6 +745,10 @@ function renderizarFacturas() {
         agregarCelda(fila, factura.numero);
         agregarCelda(fila, factura.descripcion || "—");
         agregarCelda(fila, formatoMonto.format(Number(factura.subtotal) || 0));
+        agregarCelda(fila, formatoMonto.format(Number(factura.exento) || 0));
+        agregarCelda(fila, formatoMonto.format(Number(factura.gravado) || (
+            Number(factura.exento) ? 0 : (Number(factura.subtotal) || 0)
+        )));
         agregarCelda(fila, formatoMonto.format(Number(factura.impuesto) || 0));
         agregarCelda(fila, formatoMonto.format(Number(factura.total) || 0));
         agregarCelda(fila, factura.estado || "Pendiente");
@@ -765,6 +913,8 @@ formFactura.addEventListener("submit", async event => {
         fecha: document.getElementById("facturaFecha").value,
         vencimiento: document.getElementById("facturaVencimiento").value,
         subtotal: Math.round(((Number(document.getElementById("facturaSubtotal").value) || 0) + Number.EPSILON) * 100) / 100,
+        exento: Math.round(((Number(document.getElementById("facturaExento").value) || 0) + Number.EPSILON) * 100) / 100,
+        gravado: Math.round(((Number(document.getElementById("facturaGravado").value) || 0) + Number.EPSILON) * 100) / 100,
         impuesto: Math.round(((Number(document.getElementById("facturaImpuesto").value) || 0) + Number.EPSILON) * 100) / 100,
         total: Math.round(((Number(document.getElementById("facturaTotal").value) || 0) + Number.EPSILON) * 100) / 100,
         descripcion: document.getElementById("facturaDescripcion").value.trim(),

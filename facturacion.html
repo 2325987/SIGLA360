@@ -28,6 +28,30 @@
             <button id="btnNuevaFactura" class="btn btn-nuevo-compra" type="button">+ Nueva factura</button>
         </section>
 
+        <section class="resultados-tarjetas facturacion-resumen" aria-label="Totales de facturación">
+            <article class="resultados-tarjeta">
+                <span>Subtotal</span>
+                <strong id="totalResumenSubtotal">₡0.00</strong>
+            </article>
+            <article class="resultados-tarjeta">
+                <span>Exento</span>
+                <strong id="totalResumenExento">₡0.00</strong>
+            </article>
+            <article class="resultados-tarjeta">
+                <span>Gravado</span>
+                <strong id="totalResumenGravado">₡0.00</strong>
+            </article>
+            <article class="resultados-tarjeta">
+                <span>IVA</span>
+                <strong id="totalResumenIva">₡0.00</strong>
+            </article>
+            <article class="resultados-tarjeta resultados-tarjeta-neta">
+                <span>Total facturado</span>
+                <strong id="totalResumenTotal">₡0.00</strong>
+                <small id="totalResumenCantidad">0 facturas</small>
+            </article>
+        </section>
+
         <section id="formularioFactura" class="compras-formulario" hidden>
             <div class="compras-formulario-titulo">
                 <h3>Registrar factura</h3>
@@ -59,6 +83,14 @@
                     <div class="campo">
                         <label for="facturaSubtotal">Subtotal</label>
                         <input id="facturaSubtotal" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaExento">Monto exento</label>
+                        <input id="facturaExento" type="number" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="campo">
+                        <label for="facturaGravado">Monto gravado</label>
+                        <input id="facturaGravado" type="number" min="0" step="0.01" value="0">
                     </div>
                     <div class="campo">
                         <label for="facturaImpuesto">IVA / impuesto</label>
@@ -145,6 +177,8 @@
                             <th>Factura</th>
                             <th>Descripción</th>
                             <th>Subtotal</th>
+                            <th>Exento</th>
+                            <th>Gravado</th>
                             <th>IVA</th>
                             <th>Total</th>
                             <th>Estado</th>
