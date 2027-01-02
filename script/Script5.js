@@ -3431,6 +3431,10 @@ document.querySelectorAll("[data-modulo]").forEach(tarjeta => {
             window.location.href = "activos.html";
             return;
         }
+        if (tarjeta.dataset.modulo === "recursos-humanos") {
+            window.location.href = "recursos-humanos.html";
+            return;
+        }
         if (tarjeta.dataset.modulo === "contabilidad") {
             window.location.href = "contabilidad.html";
             return;
@@ -3446,6 +3450,53 @@ document.querySelectorAll("[data-modulo]").forEach(tarjeta => {
         mostrarVista(tarjeta.dataset.modulo);
     });
 });
+
+const buscarModulo =
+    document.getElementById("buscarModulo");
+const contadorModulos =
+    document.getElementById("contadorModulos");
+const sinResultadosModulos =
+    document.getElementById("sinResultadosModulos");
+const tarjetasModulos =
+    Array.from(document.querySelectorAll("#vistaModulos [data-modulo]"));
+
+function filtrarModulos() {
+    if (!buscarModulo) {
+        return;
+    }
+
+    const consulta =
+        buscarModulo.value.trim().toLowerCase();
+    let visibles = 0;
+
+    tarjetasModulos.forEach(tarjeta => {
+        const contenido =
+            tarjeta.textContent
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLower();
+        const coincide =
+            !consulta ||
+            contenido.includes(consulta);
+
+        tarjeta.classList.toggle("modulo-oculto", !coincide);
+        if (coincide) {
+            visibles += 1;
+        }
+    });
+
+    if (contadorModulos) {
+        contadorModulos.textContent =
+            `${visibles} ${visibles === 1 ? "módulo disponible" : "módulos disponibles"}`;
+    }
+    if (sinResultadosModulos) {
+        sinResultadosModulos.hidden = visibles !== 0;
+    }
+}
+
+if (buscarModulo) {
+    buscarModulo.addEventListener("input", filtrarModulos);
+}
 
 filtrosInforme.factura.addEventListener(
     "input",

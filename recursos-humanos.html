@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos Humanos | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">👥</span>
+            <div>
+                <h1>Módulo de Recursos Humanos</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="index.html">← Volver a módulos</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">GESTIÓN DE PERSONAL</span>
+                <h2>Empleados y contratos</h2>
+                <p>Administre la información laboral del personal de la empresa.</p>
+            </div>
+            <button id="btnNuevaPersona" class="btn btn-nuevo-compra" type="button">+ Nuevo empleado</button>
+        </section>
+
+        <section id="formularioPersonal" class="compras-formulario" hidden>
+            <div class="compras-formulario-titulo">
+                <h3 id="tituloFormularioPersonal">Registrar empleado</h3>
+                <button id="btnCerrarPersonal" class="btn-cerrar-formulario" type="button" aria-label="Cerrar formulario">×</button>
+            </div>
+            <form id="formPersonal">
+                <input id="personalId" type="hidden">
+                <div class="compras-campos">
+                    <div class="campo"><label for="personalCodigo">Código</label><input id="personalCodigo" type="text" required></div>
+                    <div class="campo"><label for="personalNombre">Nombre completo</label><input id="personalNombre" type="text" required></div>
+                    <div class="campo"><label for="personalIdentificacion">Identificación</label><input id="personalIdentificacion" type="text" required></div>
+                    <div class="campo"><label for="personalFechaNacimiento">Fecha de nacimiento</label><input id="personalFechaNacimiento" type="date"></div>
+                    <div class="campo"><label for="personalTelefono">Teléfono</label><input id="personalTelefono" type="tel"></div>
+                    <div class="campo"><label for="personalCorreo">Correo electrónico</label><input id="personalCorreo" type="email"></div>
+                    <div class="campo"><label for="personalDepartamento">Departamento</label><select id="personalDepartamento" required><option value="">Seleccione</option><option>Administración</option><option>Contabilidad</option><option>Operaciones</option><option>Mantenimiento</option><option>Recursos Humanos</option><option>Ventas</option><option>Otro</option></select></div>
+                    <div class="campo"><label for="personalPuesto">Puesto</label><input id="personalPuesto" type="text" required></div>
+                    <div class="campo"><label for="personalTipoContrato">Tipo de contrato</label><select id="personalTipoContrato" required><option>Indefinido</option><option>Tiempo definido</option><option>Temporal</option><option>Servicios profesionales</option><option>Práctica</option></select></div>
+                    <div class="campo"><label for="personalFechaIngreso">Fecha de ingreso</label><input id="personalFechaIngreso" type="date" required></div>
+                    <div class="campo"><label for="personalFechaFin">Fecha de vencimiento</label><input id="personalFechaFin" type="date"></div>
+                    <div class="campo"><label for="personalSalario">Salario bruto</label><input id="personalSalario" type="number" min="0" step="0.01"></div>
+                    <div class="campo"><label for="personalJornada">Jornada</label><select id="personalJornada"><option>Tiempo completo</option><option>Medio tiempo</option><option>Por horas</option><option>Turnos</option></select></div>
+                    <div class="campo"><label for="personalSupervisor">Supervisor directo</label><input id="personalSupervisor" type="text"></div>
+                    <div class="campo"><label for="personalEstado">Estado laboral</label><select id="personalEstado" required><option>Activo</option><option>Vacaciones</option><option>Incapacitado</option><option>Permiso</option><option>Suspensión</option><option>Inactivo</option></select></div>
+                </div>
+                <div class="campo">
+                    <label for="personalObservaciones">Observaciones</label>
+                    <textarea id="personalObservaciones" rows="3"></textarea>
+                </div>
+                <div class="compras-archivos">
+                    <div class="campo">
+                        <label for="personalCedulaArchivo">Fotocopia de cédula</label>
+                        <input id="personalCedulaArchivo" type="file" accept="image/*,.pdf,application/pdf">
+                        <small id="personalCedulaActual" class="personal-documento-actual"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="personalContratoArchivo">Copia del contrato</label>
+                        <input id="personalContratoArchivo" type="file" accept="image/*,.pdf,application/pdf">
+                        <small id="personalContratoActual" class="personal-documento-actual"></small>
+                    </div>
+                </div>
+                <div class="compras-formulario-acciones">
+                    <span id="personalMensaje" class="compras-mensaje" role="status"></span>
+                    <button class="btn btn-nuevo-compra" type="submit">Guardar empleado</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Personal registrado</h3>
+                    <p id="personalResumen">Cargando personal...</p>
+                </div>
+                <button id="btnInformePersonal" class="btn btn-exportar" type="button">Informe PDF</button>
+            </div>
+            <div class="gastos-filtros">
+                <div class="campo"><label for="filtroPersonalDepartamento">Departamento</label><select id="filtroPersonalDepartamento"><option value="">Todos</option></select></div>
+                <div class="campo"><label for="filtroPersonalEstado">Estado</label><select id="filtroPersonalEstado"><option value="">Todos</option></select></div>
+                <div class="campo"><label for="filtroPersonalTexto">Palabra clave</label><input id="filtroPersonalTexto" type="search" placeholder="Código, nombre, identificación o puesto"></div>
+                <div class="gastos-filtros-acciones"><button id="btnLimpiarFiltrosPersonal" class="compras-boton" type="button">Limpiar</button></div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla">
+                    <thead>
+                        <tr><th>Código</th><th>Empleado</th><th>Identificación</th><th>Departamento</th><th>Puesto</th><th>Contrato</th><th>Ingreso</th><th>Salario</th><th>Estado</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="tablaPersonal"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Diseñador: Juan Carlos Ulate Cardenal</p>
+        <p>Corporacion Ulate Cespedes y Asociados © 2026 CR</p>
+    </footer>
+    <script type="module" src="script/recursos-humanos.js"></script>
+</body>
+</html>

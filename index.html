@@ -245,6 +245,14 @@
                         <h2>Módulos del sistema</h2>
                         <p>Seleccione el área que desea administrar.</p>
                     </div>
+                    <div class="busqueda-modulos">
+                        <label for="buscarModulo">Buscar módulo</label>
+                        <div class="busqueda-modulos-campo">
+                            <span aria-hidden="true">⌕</span>
+                            <input id="buscarModulo" type="search" placeholder="Escriba un nombre..." autocomplete="off">
+                        </div>
+                        <span id="contadorModulos" class="contador-modulos">10 módulos disponibles</span>
+                    </div>
                 </header>
 
                 <section class="grid-modulos" aria-label="Módulos disponibles">
@@ -311,6 +319,15 @@
                         <span class="modulo-flecha">→</span>
                     </button>
 
+                    <button class="modulo-card modulo-activo" type="button" data-modulo="recursos-humanos">
+                        <span class="modulo-icono">👥</span>
+                        <span class="modulo-contenido">
+                            <strong>Recursos Humanos</strong>
+                            <small>Personal, contratos y control laboral</small>
+                        </span>
+                        <span class="modulo-flecha">→</span>
+                    </button>
+
                     <button class="modulo-card modulo-activo" type="button" data-modulo="contabilidad">
                         <span class="modulo-icono">📊</span>
                         <span class="modulo-contenido">
@@ -329,6 +346,11 @@
                         <span class="modulo-flecha">→</span>
                     </button>
                 </section>
+                <div id="sinResultadosModulos" class="sin-resultados-modulos" hidden>
+                    <span>⌕</span>
+                    <strong>No se encontró el módulo</strong>
+                    <p>Prueba con otro nombre o descripción.</p>
+                </div>
 
                 <section class="tarjeta" aria-label="Copia de seguridad">
                     <h3>Copia de seguridad de todos los datos</h3>

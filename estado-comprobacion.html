@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de comprobación | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">☑️</span>
+            <div>
+                <h1>Estado de comprobación</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="contabilidad.html">← Volver a Contabilidad</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">BALANCE GENERAL CONTABLE</span>
+                <h2>Saldos debitables y acreedores</h2>
+                <p>Resumen de cuentas basado en la información registrada en el sistema.</p>
+            </div>
+            <button id="btnImprimirComprobacion" class="btn btn-exportar" type="button">Imprimir / Guardar PDF</button>
+        </section>
+
+        <section class="compras-listado resultados-periodo">
+            <div class="gastos-filtros resultados-filtros">
+                <div class="campo">
+                    <label for="comprobacionDesde">Desde</label>
+                    <input id="comprobacionDesde" type="date">
+                </div>
+                <div class="campo">
+                    <label for="comprobacionHasta">Hasta</label>
+                    <input id="comprobacionHasta" type="date">
+                </div>
+                <div class="campo">
+                    <label for="comprobacionAnio">Año</label>
+                    <input id="comprobacionAnio" type="number" min="2000" max="2100">
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnAplicarComprobacion" class="btn btn-nuevo-compra" type="button">Aplicar período</button>
+                    <button id="btnComprobacionCompleta" class="compras-boton" type="button">Todo el historial</button>
+                </div>
+            </div>
+            <p id="comprobacionEstado" class="resultados-estado" role="status">Cargando estado de comprobación...</p>
+        </section>
+
+        <section class="compras-listado resultados-estado-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3 id="comprobacionTitulo">Balance de comprobación</h3>
+                    <p id="comprobacionPeriodo">Período completo</p>
+                </div>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla resultados-tabla comprobacion-tabla">
+                    <thead>
+                        <tr>
+                            <th>Cuenta</th>
+                            <th>Debito</th>
+                            <th>Credito</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaComprobacion"></tbody>
+                    <tfoot>
+                        <tr class="resultados-fila-final">
+                            <th>Total</th>
+                            <th id="comprobacionTotalDebito">₡0.00</th>
+                            <th id="comprobacionTotalCredito">₡0.00</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <p id="comprobacionCuadre" class="resultados-nota">Verificando cuadrados contables...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Diseñador: Juan Carlos Ulate Cardenal</p>
+        <p>Corporacion Ulate Cespedes y Asociados © 2026 CR</p>
+    </footer>
+    <script type="module" src="script/estado-comprobacion.js"></script>
+</body>
+</html>

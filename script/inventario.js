@@ -32,7 +32,7 @@ function agregarCelda(fila, valor) {
 function obtenerTotalesProducto(producto) {
     const cantidad =
         Number(producto.cantidad) || 0;
-    const total =
+    const totalRegistrado =
         Number(producto.totalMonto) ||
         Math.round((
             (Number(producto.precioUnitario) || 0) * cantidad +
@@ -40,10 +40,11 @@ function obtenerTotalesProducto(producto) {
         ) * 100) / 100;
     const subtotal =
         Number(producto.subtotal) ||
-        Math.round(((total / 1.13) + Number.EPSILON) * 100) / 100;
+        Math.round(((totalRegistrado / 1.13) + Number.EPSILON) * 100) / 100;
     const iva =
-        Number(producto.iva) ||
-        Math.round(((total - subtotal) + Number.EPSILON) * 100) / 100;
+        Math.round(((subtotal * 0.13) + Number.EPSILON) * 100) / 100;
+    const total =
+        Math.round(((subtotal + iva) + Number.EPSILON) * 100) / 100;
 
     return { subtotal, iva, total };
 }

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asientos contables | Transportes Ulate Cespedes</title>
+    <link rel="stylesheet" href="Estilo/estilo.css">
+</head>
+<body>
+    <header class="encabezado compras-encabezado">
+        <div class="compras-marca">
+            <span class="compras-logo">🧾</span>
+            <div>
+                <h1>Asientos contables</h1>
+                <p>Transportes Ulate Cespedes</p>
+            </div>
+        </div>
+        <a class="btn btn-volver" href="contabilidad.html">← Volver a Contabilidad</a>
+    </header>
+
+    <main class="compras-contenedor">
+        <section class="compras-introduccion">
+            <div>
+                <span class="sobrelinea-compras">CONTABILIDAD POR PARTIDA DOBLE</span>
+                <h2>Centro de revisión contable</h2>
+                <p>Revise las partidas generadas, ajuste las cuentas y controle la aprobación antes de contabilizar.</p>
+            </div>
+            <div class="gastos-filtros-acciones">
+                <button id="btnActualizarAsientos" class="btn btn-nuevo-compra" type="button">↻ Actualizar asientos</button>
+                <button id="btnImprimirAsientos" class="btn btn-exportar" type="button">Informe PDF</button>
+            </div>
+        </section>
+
+        <section class="compras-listado resultados-periodo asientos-panel-filtros">
+            <div class="compras-listado-titulo asientos-filtros-titulo">
+                <div>
+                    <h3>Filtros del período</h3>
+                    <p>Seleccione las fechas y el estado de los movimientos.</p>
+                </div>
+            </div>
+            <div class="gastos-filtros resultados-filtros asientos-filtros">
+                <div class="campo">
+                    <label for="asientoFechaDesde">Desde</label>
+                    <input id="asientoFechaDesde" type="date">
+                </div>
+                <div class="campo">
+                    <label for="asientoFechaHasta">Hasta</label>
+                    <input id="asientoFechaHasta" type="date">
+                </div>
+                <div class="campo">
+                    <label for="filtroEstadoAsiento">Estado</label>
+                    <select id="filtroEstadoAsiento">
+                        <option value="">Todos</option>
+                        <option value="borrador">Borradores</option>
+                        <option value="aprobado">Aprobados</option>
+                        <option value="contabilizado">Contabilizados</option>
+                    </select>
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button id="btnAplicarFiltrosAsientos" class="compras-boton" type="button">Aplicar</button>
+                    <button id="btnLimpiarFiltrosAsientos" class="compras-boton" type="button">Limpiar</button>
+                </div>
+            </div>
+            <p id="asientosEstado" class="resultados-estado" role="status">Cargando asientos contables...</p>
+        </section>
+
+        <section class="compras-listado catalogo-cuentas">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Catálogo de cuentas contables</h3>
+                    <p>Agregue las cuentas adicionales que podrá seleccionar en cada movimiento.</p>
+                </div>
+            </div>
+            <form id="formCuentaContable" class="gastos-filtros cuentas-formulario">
+                <div class="campo">
+                    <label for="cuentaCodigo">Código</label>
+                    <input id="cuentaCodigo" type="text" maxlength="20" placeholder="Ej. 1-01-05">
+                </div>
+                <div class="campo">
+                    <label for="cuentaNombre">Nombre de la cuenta</label>
+                    <input id="cuentaNombre" type="text" maxlength="100" required placeholder="Ej. Inversiones temporales">
+                </div>
+                <div class="campo">
+                    <label for="cuentaTipo">Tipo</label>
+                    <select id="cuentaTipo">
+                        <option>Activo</option>
+                        <option>Pasivo</option>
+                        <option>Patrimonio</option>
+                        <option>Ingreso</option>
+                        <option>Gasto</option>
+                        <option>Costo</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="cuentaSubtipo">Clasificación</label>
+                    <select id="cuentaSubtipo">
+                        <option value="">Seleccione</option>
+                    </select>
+                </div>
+                <div class="gastos-filtros-acciones">
+                    <button class="btn btn-nuevo-compra" type="submit">Guardar cuenta</button>
+                </div>
+            </form>
+            <p id="cuentasMensaje" class="compras-mensaje" role="status"></p>
+            <div class="gastos-filtros-acciones catalogo-cuentas-acciones">
+                <div class="campo catalogo-cuentas-orden">
+                    <label for="cuentasOrden">Ordenar por</label>
+                    <select id="cuentasOrden">
+                        <option value="codigo">Código</option>
+                        <option value="nombre">Nombre</option>
+                        <option value="tipo">Tipo</option>
+                        <option value="subtipo">Clasificación</option>
+                    </select>
+                </div>
+                <button id="btnOrdenarCuentas" class="compras-boton" type="button">Ordenar</button>
+                <button id="btnImprimirCuentas" class="btn btn-exportar" type="button">Imprimir catálogo</button>
+            </div>
+            <div class="tabla-contenedor compras-tabla-contenedor">
+                <table class="compras-tabla cuentas-tabla">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cuenta</th>
+                            <th>Tipo</th>
+                            <th>Clasificación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCuentasContables"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="asientos-kpis" aria-label="Resumen ejecutivo de asientos">
+            <article class="asientos-kpi">
+                <span class="asientos-kpi-icono kpi-borrador">◷</span>
+                <div>
+                <span>Borradores</span>
+                <strong id="totalAsientosBorrador">0</strong>
+                </div>
+            </article>
+            <article class="asientos-kpi">
+                <span class="asientos-kpi-icono kpi-aprobado">✓</span>
+                <div>
+                <span>Aprobados</span>
+                <strong id="totalAsientosAprobado">0</strong>
+                </div>
+            </article>
+            <article class="asientos-kpi">
+                <span class="asientos-kpi-icono kpi-contabilizado">◆</span>
+                <div>
+                <span>Contabilizados</span>
+                <strong id="totalAsientosContabilizado">0</strong>
+                </div>
+            </article>
+            <article class="asientos-kpi asientos-kpi-total">
+                <span class="asientos-kpi-icono kpi-total">Σ</span>
+                <div>
+                <span>Movimiento cuadrado</span>
+                <strong id="totalAsientosCuadrados">0</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="compras-listado">
+            <div class="compras-listado-titulo">
+                <div>
+                    <h3>Movimientos contables</h3>
+                    <p id="asientosResumen">Cargando movimientos...</p>
+                </div>
+            </div>
+            <div id="listaAsientos" class="lista-asientos"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Diseñador: Juan Carlos Ulate Cardenal</p>
+        <p>Corporacion Ulate Cespedes y Asociados © 2026 CR</p>
+    </footer>
+    <script type="module" src="script/asientos-contables.js"></script>
+</body>
+</html>

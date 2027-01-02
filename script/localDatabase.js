@@ -1,5 +1,5 @@
 const DB_NAME = "transportes-ulate-cespedes";
-const DB_VERSION = 5;
+const DB_VERSION = 8;
 const STORE_GUIAS = "guias";
 const STORE_CONFIG = "config";
 const STORE_COMPRAS = "compras";
@@ -7,6 +7,8 @@ const STORE_INVENTARIO = "inventario";
 const STORE_GASTOS = "gastos";
 const STORE_ACTIVOS = "activos";
 const STORE_FACTURAS = "facturas";
+const STORE_RH = "recursosHumanos";
+const STORE_ASIENTOS = "asientosContables";
 
 let databasePromise = null;
 
@@ -68,10 +70,25 @@ function abrirBaseDatos() {
                     facturas.createIndex("claveFactura", "claveFactura", { unique: true });
                 }
             }
+
+            if (!db.objectStoreNames.contains(STORE_RH)) {
+                db.createObjectStore(STORE_RH, { keyPath: "id", autoIncrement: true });
+            }
+
+            if (!db.objectStoreNames.contains(STORE_ASIENTOS)) {
+                const asientos = db.createObjectStore(STORE_ASIENTOS, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+                asientos.createIndex("origen", "origen", { unique: false });
+            }
         };
 
         solicitud.onsuccess = () => resolve(solicitud.result);
         solicitud.onerror = () => reject(solicitud.error);
+        solicitud.onblocked = () => reject(
+            new Error("Cierre las otras pestañas abiertas del sistema y vuelva a intentar.")
+        );
     });
 
     return databasePromise;
@@ -228,7 +245,7 @@ export function registrarCompraConInventario(compra) {
                     const subtotalProducto =
                         Math.round(((totalProducto / 1.13) + Number.EPSILON) * 100) / 100;
                     const ivaProducto =
-                        Math.round(((totalProducto - subtotalProducto) + Number.EPSILON) * 100) / 100;
+                        Math.round(((subtotalProducto * 0.13) + Number.EPSILON) * 100) / 100;
                     const proveedores =
                         [actual?.proveedorCompra, compra.proveedor]
                             .filter((valor, indice, lista) =>
@@ -513,6 +530,61 @@ export function eliminarFacturaLocal(id) {
     });
 }
 
+export function obtenerTodoPersonalLocal() {
+    return ejecutarTransaccion(STORE_RH, "readonly", store => {
+        const solicitud = store.getAll();
+        solicitud.onsuccess = () => solicitud.result;
+        return solicitud;
+    }).then(solicitud => solicitud.result);
+}
+
+export function registrarPersonalLocal(persona) {
+    return ejecutarTransaccion(STORE_RH, "readwrite", store => {
+        const solicitud = store.add(persona);
+        solicitud.onsuccess = () => solicitud.result;
+        return solicitud;
+    }).then(solicitud => solicitud.result);
+}
+
+export function modificarPersonalLocal(persona) {
+    return ejecutarTransaccion(STORE_RH, "readwrite", store => {
+        store.put(persona);
+        return null;
+    }).then(() => persona);
+}
+
+export function eliminarPersonalLocal(id) {
+    return ejecutarTransaccion(STORE_RH, "readwrite", store => {
+        store.delete(id);
+        return null;
+    });
+}
+
+export function obtenerTodosLosAsientos() {
+    return ejecutarTransaccion(STORE_ASIENTOS, "readonly", store => {
+        const solicitud = store.getAll();
+        solicitud.onsuccess = () => solicitud.result;
+        return solicitud;
+    }).then(solicitud => solicitud.result);
+}
+
+export function guardarAsientoContable(asiento) {
+    return ejecutarTransaccion(STORE_ASIENTOS, "readwrite", store => {
+        const solicitud = asiento.id
+            ? store.put(asiento)
+            : store.add(asiento);
+        solicitud.onsuccess = () => solicitud.result;
+        return solicitud;
+    }).then(solicitud => solicitud.result);
+}
+
+export function eliminarAsientoContable(id) {
+    return ejecutarTransaccion(STORE_ASIENTOS, "readwrite", store => {
+        store.delete(id);
+        return null;
+    });
+}
+
 export async function exportarBaseDatosCompleta() {
     const nombresStores = [
         STORE_GUIAS,
@@ -521,7 +593,9 @@ export async function exportarBaseDatosCompleta() {
         STORE_INVENTARIO,
         STORE_GASTOS,
         STORE_ACTIVOS,
-        STORE_FACTURAS
+        STORE_FACTURAS,
+        STORE_RH,
+        STORE_ASIENTOS
     ];
 
     const db = await abrirBaseDatos();
@@ -618,7 +692,9 @@ export async function importarBaseDatosCompleta(datos) {
         STORE_INVENTARIO,
         STORE_GASTOS,
         STORE_ACTIVOS,
-        STORE_FACTURAS
+        STORE_FACTURAS,
+        STORE_RH,
+        STORE_ASIENTOS
     ]);
 
     const db = await abrirBaseDatos();
